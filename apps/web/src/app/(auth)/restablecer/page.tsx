@@ -47,7 +47,7 @@ export default function ResetPasswordPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl">Elegí una contraseña nueva</CardTitle>
+        <CardTitle as="h1" className="text-xl">Elegí una contraseña nueva</CardTitle>
         <CardDescription>Al guardarla cerramos todas tus sesiones abiertas.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">

@@ -42,7 +42,7 @@ export default function RegisterPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl">Registrá tu organización</CardTitle>
+        <CardTitle as="h1" className="text-xl">Registrá tu organización</CardTitle>
         <CardDescription>Vas a ser el administrador/a; después podés invitar a tu equipo.</CardDescription>
       </CardHeader>
       <CardContent>

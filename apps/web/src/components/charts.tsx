@@ -246,8 +246,9 @@ export function MaturityColumns({ distribution, target }: { distribution: number
           <span
             key={l.value}
             // min-w-0 + corte de palabra: en pantallas angostas las etiquetas no se pisan entre columnas.
+            // hyphens-auto corta por sílaba con guion (lang="es"); anywhere queda de respaldo.
             className={cn(
-              "grid min-w-0 gap-0.5 px-0.5 [overflow-wrap:anywhere]",
+              "grid min-w-0 gap-0.5 px-0.5 hyphens-auto [overflow-wrap:anywhere]",
               l.value === target ? "font-semibold text-foreground" : "text-muted-foreground",
             )}
           >

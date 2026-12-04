@@ -56,7 +56,7 @@ export default function AcceptInvitationPage() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl">No se puede usar esta invitación</CardTitle>
+          <CardTitle as="h1" className="text-xl">No se puede usar esta invitación</CardTitle>
           <CardDescription>{state.message}</CardDescription>
         </CardHeader>
         <CardContent className="text-sm text-muted-foreground">
@@ -70,7 +70,7 @@ export default function AcceptInvitationPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl">Te invitaron a {invitation.organizationName}</CardTitle>
+        <CardTitle as="h1" className="text-xl">Te invitaron a {invitation.organizationName}</CardTitle>
         <CardDescription>
           Rol: <strong className="text-foreground">{ROLE_LABEL[invitation.role]}</strong> · para {invitation.email}
         </CardDescription>

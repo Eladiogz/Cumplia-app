@@ -33,7 +33,7 @@ export default function VerifyEmailPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl">Confirmación de email</CardTitle>
+        <CardTitle as="h1" className="text-xl">Confirmación de email</CardTitle>
       </CardHeader>
       <CardContent className="grid gap-4">
         {state.step === "verifying" && <Spinner label="Confirmando…" />}

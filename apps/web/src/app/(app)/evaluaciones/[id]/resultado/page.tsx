@@ -215,7 +215,7 @@ function GapsTable({ assessmentId, gaps, domains }: { assessmentId: string; gaps
                   <th className="hidden py-2 pr-4 font-medium md:table-cell">Dominio</th>
                   <th className="py-2 pr-4 text-right font-medium">Actual</th>
                   <th className="hidden py-2 pr-4 text-right font-medium sm:table-cell">Objetivo</th>
-                  <th className="py-2 pr-4 font-medium">Brecha</th>
+                  <th className="hidden py-2 pr-4 font-medium sm:table-cell">Brecha</th>
                   <th className="hidden py-2 font-medium sm:table-cell" aria-label="Acciones" />
                 </tr>
               </thead>
@@ -228,17 +228,24 @@ function GapsTable({ assessmentId, gaps, domains }: { assessmentId: string; gaps
                         <span className="mr-2 font-mono text-xs text-muted-foreground">{g.controlId}</span>
                         {g.title}
                       </Link>
+                      {/* En celular la columna "Brecha" no entra: la severidad va debajo del control. */}
+                      <div className="mt-1 sm:hidden">
+                        <SeverityBadge gap={g.gap} />
+                        <span className="ml-1 text-xs text-muted-foreground">(−{g.gap})</span>
+                      </div>
                     </td>
                     <td className="hidden py-2.5 pr-4 text-muted-foreground md:table-cell">{shortDomain(labelOf.get(g.domain) ?? "")}</td>
                     <td className="py-2.5 pr-4 text-right tabular-nums">{g.maturity}</td>
                     <td className="hidden py-2.5 pr-4 text-right tabular-nums sm:table-cell">{g.target}</td>
-                    <td className="whitespace-nowrap py-2.5 pr-4">
+                    <td className="hidden whitespace-nowrap py-2.5 pr-4 sm:table-cell">
                       <SeverityBadge gap={g.gap} />
                       <span className="ml-1 text-xs text-muted-foreground">(−{g.gap})</span>
                     </td>
                     <td className="hidden py-2.5 text-right sm:table-cell">
                       <Link
                         href={openHref(g.controlId)}
+                        // Un nombre por fila: con lector de pantalla, 15 links "Abrir" iguales no dicen qué abren.
+                        aria-label={`Abrir ${g.controlId} ${g.title}`}
                         className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                       >
                         Abrir <ArrowRight className="size-3" aria-hidden />
