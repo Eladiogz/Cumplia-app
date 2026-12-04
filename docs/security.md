@@ -38,6 +38,7 @@ Definida una sola vez en `@cumplia/core/password` (la web guía con medidor y li
 ## Navegador: Content Security Policy
 - `apps/web/src/proxy.ts` genera un **nonce aleatorio por página** y solo corren los `<script>` que lo traen (`'strict-dynamic'`, sin `unsafe-inline` ni `unsafe-eval` en producción). Un script inyectado por XSS no conoce el nonce y el navegador lo bloquea.
 - Además: `object-src 'none'`, `frame-ancestors 'none'`, `base-uri` y `form-action 'self'`, y datos solo hacia el mismo origen. Los atributos `style="…"` se permiten (`style-src-attr`): no ejecutan código.
+- Solo en desarrollo (`next dev`) la política se relaja para que funcionen las herramientas de Next: `unsafe-eval`, websockets para la recarga en caliente y `<style>` sin nonce (el indicador y el overlay de errores los agregan así). La compilación de producción usa la política estricta.
 - Cabeceras: `Strict-Transport-Security`, `Cross-Origin-Opener-Policy: same-origin`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` sin cámara, micrófono ni ubicación. La API usa helmet.
 
 ## Archivos de evidencia

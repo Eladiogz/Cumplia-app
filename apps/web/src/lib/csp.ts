@@ -16,7 +16,10 @@ export function buildCsp(nonce: string, { dev = false } = {}): string {
     "default-src": ["'self'"],
     // En desarrollo React usa eval para reconstruir errores; en producción no.
     "script-src": ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", ...(dev ? ["'unsafe-eval'"] : [])],
-    "style-src": ["'self'", `'nonce-${nonce}'`],
+    // En desarrollo, las herramientas de Next (indicador y overlay de errores) agregan
+    // <style> sin nonce; sin esto se ven rotas. Va sin nonce porque, si hay nonce, el
+    // navegador ignora 'unsafe-inline'. En producción, solo con el nonce.
+    "style-src": dev ? ["'self'", "'unsafe-inline'"] : ["'self'", `'nonce-${nonce}'`],
     // Atributos style="…" (posiciones de gráficos y menús): no ejecutan código y el
     // nonce no los cubre. <style> sueltos siguen necesitando el nonce.
     "style-src-attr": ["'unsafe-inline'"],

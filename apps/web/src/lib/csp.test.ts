@@ -37,4 +37,10 @@ describe("Content Security Policy", () => {
     expect(directive(csp, "script-src")).toContain("'unsafe-eval'");
     expect(directive(csp, "connect-src")).toContain("ws:");
   });
+
+  it("en desarrollo permite los <style> de las herramientas de Next; en producción, solo con nonce", () => {
+    // Con nonce presente el navegador ignora 'unsafe-inline': en desarrollo no puede ir el nonce.
+    expect(directive(buildCsp("n", { dev: true }), "style-src")).toEqual(["'self'", "'unsafe-inline'"]);
+    expect(directive(buildCsp("n"), "style-src")).toEqual(["'self'", "'nonce-n'"]);
+  });
 });
