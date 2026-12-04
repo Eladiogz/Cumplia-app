@@ -24,6 +24,11 @@ const config: NextConfig = {
   poweredByHeader: false,
   // Indicador de desarrollo (solo `next dev`) abajo a la derecha: a la izquierda tapaba el menú lateral.
   devIndicators: { position: "bottom-right" },
+  // Solo `next dev`: hosts extra (p. ej. la IP de la PC en la red) desde los que se puede usar el
+  // servidor de desarrollo, para probar desde el celular. Sin esto Next bloquea la recarga en caliente.
+  allowedDevOrigins: process.env.ALLOWED_DEV_ORIGINS?.split(",")
+    .map((host) => host.trim())
+    .filter(Boolean),
   experimental: {
     // Evidencia de hasta 10 MB + el "sobre" multipart: el valor por defecto (10 MB) la cortaría.
     // El límite real lo aplica la API.
