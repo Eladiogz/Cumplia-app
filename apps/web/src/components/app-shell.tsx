@@ -56,7 +56,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 items-center gap-3 border-b bg-card px-4 md:px-6">
           <Logo className="md:hidden" />
-          <div className="ml-auto flex items-center gap-2">
+          {/* min-w-0: en celular el nombre de la organización se recorta en vez de empujar el menú fuera de la pantalla. */}
+          <div className="ml-auto flex min-w-0 items-center gap-2">
             <OrganizationSwitcher />
             <UserMenu />
           </div>
@@ -161,7 +162,7 @@ function OrganizationSwitcher() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="max-w-56" aria-label="Cambiar de organización">
+        <Button variant="outline" size="sm" className="min-w-0 max-w-56" aria-label="Cambiar de organización">
           <Building2 aria-hidden />
           <span className="truncate">{active?.organizationName ?? "Organización"}</span>
           <ChevronsUpDown className="opacity-50" aria-hidden />
@@ -225,7 +226,7 @@ function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="rounded-full bg-secondary" aria-label="Menú de usuario">
+        <Button variant="ghost" size="icon" className="shrink-0 rounded-full bg-secondary" aria-label="Menú de usuario">
           <span className="text-xs font-semibold">{initials}</span>
         </Button>
       </DropdownMenuTrigger>

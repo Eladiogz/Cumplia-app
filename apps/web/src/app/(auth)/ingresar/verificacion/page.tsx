@@ -42,7 +42,7 @@ function VerifyForm() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-xl">El ingreso venció</CardTitle>
+          <CardTitle as="h1" className="text-xl">El ingreso venció</CardTitle>
           <CardDescription>Pasaron más de 5 minutos o hubo demasiados intentos.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -57,7 +57,7 @@ function VerifyForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl">Verificación en dos pasos</CardTitle>
+        <CardTitle as="h1" className="text-xl">Verificación en dos pasos</CardTitle>
         <CardDescription>
           {useRecovery
             ? "Ingresá uno de tus códigos de recuperación (sirve una sola vez)."
@@ -94,6 +94,8 @@ function VerifyForm() {
           <Button
             type="button"
             variant="link"
+            // El texto largo baja de línea: sin esto ensancha la tarjeta más allá de la pantalla del celular.
+            className="h-auto whitespace-normal"
             onClick={() => {
               setUseRecovery(!useRecovery);
               setValue("");

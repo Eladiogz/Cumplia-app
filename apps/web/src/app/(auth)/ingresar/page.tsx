@@ -49,7 +49,7 @@ function LoginForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl">Ingresar</CardTitle>
+        <CardTitle as="h1" className="text-xl">Ingresar</CardTitle>
         <CardDescription>Accedé a las evaluaciones de tu organización.</CardDescription>
       </CardHeader>
       <CardContent>

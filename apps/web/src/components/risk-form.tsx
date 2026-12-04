@@ -128,7 +128,8 @@ export function RiskForm({
 
   return (
     <form onSubmit={submit} className="grid gap-4">
-      <fieldset disabled={readOnly || pending} className="grid min-w-0 gap-4">
+      {/* grid-cols-1 (= minmax(0, 1fr)): la columna no crece con un texto largo sin cortes; en celular la tarjeta queda dentro de la pantalla. */}
+      <fieldset disabled={readOnly || pending} className="grid min-w-0 grid-cols-1 gap-4">
         <Card>
           <CardHeader>
             <CardTitle>Identificación</CardTitle>
@@ -363,7 +364,7 @@ function ControlPicker({ controls, value, onChange }: { controls: Control[]; val
   };
 
   return (
-    <div className="grid gap-2">
+    <div className="grid min-w-0 grid-cols-1 gap-2">
       <span className="text-sm font-medium" id="controls-label">
         Controles del Anexo A que lo tratan (opcional)
       </span>
@@ -371,11 +372,12 @@ function ControlPicker({ controls, value, onChange }: { controls: Control[]; val
         <ul className="flex flex-wrap gap-1.5" aria-labelledby="controls-label">
           {value.map((id) => (
             <li key={id} className="inline-flex max-w-full items-center gap-1 rounded-md border bg-secondary py-0.5 pr-0.5 pl-2 text-xs">
-              <span className="font-medium">{id}</span>
-              <span className="truncate text-muted-foreground">{byId.get(id)?.title}</span>
+              <span className="shrink-0 font-medium">{id}</span>
+              {/* min-w-0: sin esto el título largo no se recorta y la tarjeta se sale de la pantalla. */}
+              <span className="min-w-0 truncate text-muted-foreground">{byId.get(id)?.title}</span>
               <button
                 type="button"
-                className="rounded p-0.5 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="shrink-0 rounded p-0.5 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 aria-label={`Quitar ${id}`}
                 onClick={() => onChange(value.filter((x) => x !== id))}
               >

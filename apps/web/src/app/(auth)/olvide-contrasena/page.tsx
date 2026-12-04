@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="text-xl">¿Olvidaste tu contraseña?</CardTitle>
+        <CardTitle as="h1" className="text-xl">¿Olvidaste tu contraseña?</CardTitle>
         <CardDescription>Te enviamos un link para elegir una nueva. Vence en 30 minutos.</CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
