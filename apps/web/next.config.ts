@@ -22,6 +22,8 @@ const config: NextConfig = {
   // así no pisan la de quien está usando la app en su máquina.
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
+  // Indicador de desarrollo (solo `next dev`) abajo a la derecha: a la izquierda tapaba el menú lateral.
+  devIndicators: { position: "bottom-right" },
   experimental: {
     // Evidencia de hasta 10 MB + el "sobre" multipart: el valor por defecto (10 MB) la cortaría.
     // El límite real lo aplica la API.
