@@ -10,10 +10,10 @@
   },
   "devDependencies": {
     "@cumplia/db": "workspace:*",
-    "@playwright/test": "1.65.1",
-    "@types/node": "^22.20.7",
+    "@playwright/test": "1.66.0",
+    "@types/node": "^22.20.8",
     "@types/pg": "8.23.1",
     "pg": "8.23.1",
-    "tsx": "^4.19.2"
+    "tsx": "^4.23.16"
   }
 }
