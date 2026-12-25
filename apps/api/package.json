@@ -11,7 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "3.1190.0",
+    "@aws-sdk/client-s3": "3.1195.0",
     "@cumplia/core": "workspace:*",
     "@cumplia/db": "workspace:*",
     "@cumplia/frameworks": "workspace:*",
@@ -19,10 +19,10 @@
     "@fastify/helmet": "^12.0.1",
     "@fastify/multipart": "10.1.10",
     "@fastify/rate-limit": "^10.2.1",
-    "fastify": "^5.12.9",
-    "nodemailer": "^10.6.7",
+    "fastify": "^5.12.10",
+    "nodemailer": "^10.6.10",
     "pdfkit": "0.21.0",
-    "write-excel-file": "4.1.17",
+    "write-excel-file": "4.1.21",
     "zod": "^4.6.6"
   },
   "devDependencies": {
