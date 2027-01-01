@@ -5,6 +5,8 @@ coverage/
 .next/
 .next-*/
 next-env.d.ts
+# Lo genera `next dev` (16.5+) con indicaciones para asistentes de IA según la versión instalada
+apps/web/AGENTS.md
 *.tsbuildinfo
 .env
 .env.*
